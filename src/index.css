@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Light Mode — Warm Cream, Espresso Brown, Deep Navy & Tiny Dark Cherry */
+    --bg-canvas: #F6F1E9;
+    --bg-canvas-alt: #EFE7DA;
+    --text-primary: #142038;
+    --text-secondary: #584234;
+    --text-muted: #866F5E;
+    --accent-navy: #142038;
+    --accent-brown: #6E4F3A;
+    --accent-cream: #F6F1E9;
+    --accent-cherry: #7A1C2E;
+    --accent-cherry-soft: rgba(122, 28, 46, 0.10);
+    --accent-cherry-glow: rgba(122, 28, 46, 0.24);
+
+    /* Liquid Glass Tokens (Light) */
+    --glass-bg: rgba(255, 252, 246, 0.58);
+    --glass-bg-strong: rgba(255, 252, 246, 0.78);
+    --glass-bg-subtle: rgba(255, 252, 246, 0.36);
+    --glass-border: rgba(58, 38, 24, 0.12);
+    --glass-border-strong: rgba(20, 32, 56, 0.18);
+    --glass-highlight: rgba(255, 255, 255, 0.88);
+    --glass-inner-shade: rgba(90, 64, 51, 0.06);
+    --glass-shadow: 0 18px 45px -18px rgba(20, 32, 56, 0.16), 0 4px 12px -4px rgba(58, 38, 24, 0.08);
+    --glass-shadow-hover: 0 26px 56px -16px rgba(20, 32, 56, 0.22), 0 6px 18px -6px rgba(122, 28, 46, 0.10);
+    --spotlight-color: rgba(122, 28, 46, 0.065);
+    --watermark-color: rgba(20, 32, 56, 0.045);
+
+    /* Ambient Orbs */
+    --orb-1: rgba(20, 32, 56, 0.11);
+    --orb-2: rgba(110, 79, 58, 0.12);
+    --orb-3: rgba(122, 28, 46, 0.075);
+
+    /* Primary Button */
+    --btn-primary-bg: #142038;
+    --btn-primary-text: #F6F1E9;
+    --btn-primary-hover: #1D2E4F;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    /* Dark Mode — Midnight Navy, Espresso Depth, Warm Cream & Dark Cherry Gleam */
+    --bg-canvas: #0B1221;
+    --bg-canvas-alt: #101A2F;
+    --text-primary: #F6F1E9;
+    --text-secondary: #CBBBA8;
+    --text-muted: #8E7F72;
+    --accent-navy: #1E3254;
+    --accent-brown: #9E7B62;
+    --accent-cream: #F6F1E9;
+    --accent-cherry: #A6263E;
+    --accent-cherry-soft: rgba(166, 38, 62, 0.16);
+    --accent-cherry-glow: rgba(166, 38, 62, 0.34);
+
+    /* Liquid Glass Tokens (Dark) */
+    --glass-bg: rgba(20, 31, 53, 0.50);
+    --glass-bg-strong: rgba(22, 34, 58, 0.72);
+    --glass-bg-subtle: rgba(20, 31, 53, 0.32);
+    --glass-border: rgba(246, 241, 233, 0.11);
+    --glass-border-strong: rgba(246, 241, 233, 0.20);
+    --glass-highlight: rgba(246, 241, 233, 0.20);
+    --glass-inner-shade: rgba(5, 9, 18, 0.38);
+    --glass-shadow: 0 20px 50px -20px rgba(3, 6, 14, 0.75), 0 4px 14px -4px rgba(0, 0, 0, 0.45);
+    --glass-shadow-hover: 0 28px 64px -18px rgba(3, 6, 14, 0.85), 0 0 28px -10px rgba(166, 38, 62, 0.22);
+    --spotlight-color: rgba(246, 241, 233, 0.06);
+    --watermark-color: rgba(246, 241, 233, 0.035);
+
+    /* Ambient Orbs */
+    --orb-1: rgba(34, 58, 102, 0.34);
+    --orb-2: rgba(105, 70, 48, 0.24);
+    --orb-3: rgba(138, 28, 49, 0.17);
+
+    /* Primary Button */
+    --btn-primary-bg: #F6F1E9;
+    --btn-primary-text: #0B1221;
+    --btn-primary-hover: #EAE0D1;
+
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-cherry);
+    color: #F6F1E9;
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer components {
+  /* ============================================
+     iOS Liquid Glass Surface Primitives
+     ============================================ */
+  .liquid-glass {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      var(--glass-shadow),
+      inset 0 1px 0.5px 0 var(--glass-highlight),
+      inset 0 -1px 1px 0 var(--glass-inner-shade);
+    transition:
+      background-color 0.35s ease,
+      border-color 0.3s ease,
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .liquid-glass-strong {
+    position: relative;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid var(--glass-border-strong);
+    box-shadow:
+      var(--glass-shadow),
+      inset 0 1px 1px 0 var(--glass-highlight),
+      inset 0 -1px 1px 0 var(--glass-inner-shade);
+  }
+
+  .liquid-glass-pill {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 10px 30px -12px rgba(11, 18, 33, 0.22),
+      inset 0 1px 0.5px 0 var(--glass-highlight),
+      inset 0 -0.5px 0.5px 0 var(--glass-inner-shade);
+  }
+}
+
+.liquid-glass-interactive:hover {
+  border-color: var(--glass-border-strong);
+  box-shadow:
+    var(--glass-shadow-hover),
+    inset 0 1px 1px 0 var(--glass-highlight),
+    inset 0 -1px 1px 0 var(--glass-inner-shade);
+}
+
+/* Top specular sheen line (Apple Liquid Glass refractive glint) */
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.02) 38%,
+    transparent 62%,
+    rgba(122, 28, 46, 0.04) 100%
+  );
+  opacity: 0.7;
+}
+
+.dark .liquid-glass::before {
+  background: linear-gradient(
+    135deg,
+    rgba(246, 241, 233, 0.11) 0%,
+    rgba(246, 241, 233, 0.015) 35%,
+    transparent 65%,
+    rgba(166, 38, 62, 0.06) 100%
+  );
+}
+
+/* Subtle dot grid texture (inspired by Marsh UX) */
+.dot-grid-subtle {
+  background-image: radial-gradient(circle, var(--glass-border-strong) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Typing caret animation */
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-caret {
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+
+/* Gentle ambient orb drift */
+@keyframes orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+.animate-orb-slow {
+  animation: orb-drift 18s ease-in-out infinite;
+}
+
+.animate-orb-slower {
+  animation: orb-drift 24s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-orb-slow,
+  .animate-orb-slower {
+    animation: none;
+  }
+}
+
+@media (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active body,
+  html.custom-cursor-active a,
+  html.custom-cursor-active button,
+  html.custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Clean subtle scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-brown);
+}
