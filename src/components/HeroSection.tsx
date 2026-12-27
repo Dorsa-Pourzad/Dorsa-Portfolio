@@ -242,11 +242,11 @@ function HeroStage({ onOpen3D }: { onOpen3D: () => void }) {
         <ArrowDownRight className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-cherry)]" />
       </button>
 
-      {/* Subtle Liquid Glass signature footer */}
+      {/* Subtle signature footer */}
       <div className="mt-5 flex items-center justify-between border-t border-[var(--glass-border)] pt-3.5 text-[11px] text-[var(--text-muted)]">
         <span className="inline-flex items-center gap-1.5">
           <Sparkles className="h-3 w-3 text-[var(--accent-cherry)]" />
-          Liquid Glass Design System
+          Crafted for Speed &amp; Clarity
         </span>
         <span className="font-mono-tech text-[10px] opacity-75">Interactive 3D &amp; UI</span>
       </div>
@@ -260,7 +260,7 @@ export function HeroSection({ onOpen3D }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative z-10 mx-auto max-w-7xl px-5 pb-20 pt-24 sm:px-8 sm:pb-28 sm:pt-32 lg:px-10"
+      className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-5 pb-20 pt-28 sm:scroll-mt-28 sm:px-8 sm:pb-28 sm:pt-36 lg:px-10"
     >
       <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20 xl:gap-28">
         {/* Left: Option B Waving Character + Editorial Typing Headline */}
@@ -325,7 +325,8 @@ export function HeroSection({ onOpen3D }: HeroSectionProps) {
             <button
               type="button"
               onClick={onOpen3D}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent-cherry)]"
+              data-cursor="3D Studio"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-cherry)]/35 bg-[var(--accent-cherry-soft)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-cherry)] transition-all hover:scale-[1.02] hover:border-[var(--accent-cherry)]/65 active:scale-[0.98]"
             >
               <Box className="h-3.5 w-3.5" />
               <span>Preview 3D Project</span>

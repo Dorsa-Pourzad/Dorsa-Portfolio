@@ -1,5 +1,10 @@
 import { assetUrl } from '@/utils/assetUrl';
 
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -7,7 +12,11 @@ export interface ProjectItem {
   category: string;
   year: string;
   role: string;
+  cardSummary: string;
   summary: string;
+  metrics: ProjectMetric[];
+  challenge: string;
+  solution: string;
   highlights: string[];
   stack: string[];
   liveUrl?: string;
@@ -68,6 +77,7 @@ export const PROFILE = {
   email: 'dorsapourzad13@gmail.com',
   github: 'https://github.com/Dorsa-Pourzad',
   linkedin: 'https://linkedin.com/in/dorsa-pourzad-18108b342',
+  resumeUrl: assetUrl('/Dorsa-Pourzad-Resume-Portfolio.pdf'),
   avatarPath: assetUrl('/images/dorsa-avatar.jpg'),
   availability: 'Available for Frontend Roles',
   typingPhrases: [
@@ -96,8 +106,19 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Interactive 3D · WebGL',
     year: '2026',
     role: 'Creator & Frontend Developer',
+    cardSummary:
+      'Real-time 3D 1924 Ford Model T showroom with studio lighting, articulated doors, and tactile camera presets.',
     summary:
       'An interactive 3D automotive showroom featuring a 1924 Ford Model T built with React Three Fiber, studio lighting presets, articulated doors, headlights, and tactile camera choreography.',
+    metrics: [
+      { value: '6', label: 'Camera Presets' },
+      { value: 'Real-Time', label: 'WebGL & PBR' },
+      { value: 'On-Demand', label: 'Lazy GLB Load' },
+    ],
+    challenge:
+      'Delivering a rich, interactive 3D automotive experience without slowing down the portfolio’s initial load or breaking on constrained devices.',
+    solution:
+      'Code-split the Three.js viewer via React.lazy, coordinated camera & door/headlight state in Zustand, and added an automatic procedural fallback vehicle.',
     highlights: [
       'Real-time 3D scene built with Three.js, React Three Fiber, and Drei with smooth damped orbit & camera presets.',
       'Interactive doors, headlight rig, and hotspot inspection backed by a clean Zustand store.',
@@ -126,8 +147,19 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Web Platform · Product UI',
     year: '2026',
     role: 'Frontend Developer / Web Designer',
+    cardSummary:
+      'Production Persian RTL web platform and interactive mobile app demo for TAVANO’s senior-care & fintech suite.',
     summary:
       'Public web platform and interactive mobile product showcase for TAVANO’s senior-care management and financial software suite, engineered for clarity, SEO, and smooth Persian RTL layouts.',
+    metrics: [
+      { value: 'RTL', label: 'Persian-First UI' },
+      { value: 'Interactive', label: 'In-Page App Demo' },
+      { value: 'Structured', label: 'SEO & Sitemap' },
+    ],
+    challenge:
+      'Explaining a multi-product senior-care and financial suite clearly to care centers and families without overwhelming them with static screenshots.',
+    solution:
+      'Built an interactive embedded mobile product preview directly on the site, paired with validated REST API demo-request forms and route-level code splitting.',
     highlights: [
       'Translated UI/UX designs into modular, responsive Persian React & TypeScript pages with reusable sections.',
       'Built an interactive mobile product demo and REST API–powered request/contact flows with validation and loading states.',
@@ -163,8 +195,19 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Landing Page · Responsive RTL',
     year: '2026',
     role: 'Frontend Developer (Landing Page)',
+    cardSummary:
+      'High-contrast dark-mode RTL landing page for an online fitness coaching platform, AI assistant, and PWA.',
     summary:
       'A high-contrast, dark-mode landing page for an online fitness coaching platform and PWA—highlighting personalized coaching tiers, an AI physique assistant, and an integrated exercise video library.',
+    metrics: [
+      { value: 'PWA', label: 'Mobile-First Flow' },
+      { value: 'Dark RTL', label: 'Editorial Layout' },
+      { value: 'Modular', label: 'Coaching Tiers' },
+    ],
+    challenge:
+      'Presenting personalized coaching plans, an AI physique assistant, and a video library in a high-converting mobile flow with crisp Persian RTL readability.',
+    solution:
+      'Crafted a high-contrast dark editorial hierarchy with modular bento sections, clear PWA install prompts, and optimized media delivery.',
     highlights: [
       'Designed and implemented a sleek dark editorial grid tailored for Persian RTL typography and mobile conversions.',
       'Structured modular landing sections for coaching plans, AI assistant highlights, app capabilities, and PWA install CTAs.',
@@ -195,8 +238,19 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Freelance · Next.js & SEO',
     year: '2025–2026',
     role: 'Freelance Frontend Developer',
+    cardSummary:
+      'Warm, SEO-first Next.js website introducing Pardis Toos’s care environment, 4-step admission flow, and FAQs.',
     summary:
       'A warm, trustworthy responsive website built with Next.js to introduce Pardis Toos’s care environment, admission journey, photo gallery, FAQs, and consultation flows to families.',
+    metrics: [
+      { value: 'Next.js', label: 'SEO-First Build' },
+      { value: '4-Step', label: 'Admission Journey' },
+      { value: 'Accessible', label: 'Family-First UX' },
+    ],
+    challenge:
+      'Helping families researching senior care on mobile quickly understand the care environment, admission process, and consultation options.',
+    solution:
+      'Architected a calm, responsive Next.js experience with a clear 4-step admission guide, structured FAQs, photo gallery, and SEO-friendly metadata.',
     highlights: [
       'Crafted a serene, accessible multi-section experience with a visual 4-step admission journey and media gallery.',
       'Architected reusable Next.js & TypeScript components with SEO-friendly metadata and fast page transitions.',

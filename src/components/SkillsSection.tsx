@@ -13,9 +13,9 @@ const CATEGORIES: SkillCategory[] = [
 ];
 
 const ORBIT_CONFIG = {
-  1: { rx: 148, ry: 54, speed: 0.125, direction: 1, tiltDeg: -10 },
-  2: { rx: 248, ry: 92, speed: 0.085, direction: -1, tiltDeg: 8 },
-  3: { rx: 356, ry: 132, speed: 0.055, direction: 1, tiltDeg: -5 },
+  1: { rx: 195, ry: 96, speed: 0.11, direction: 1, tiltDeg: -7 },
+  2: { rx: 308, ry: 146, speed: 0.075, direction: -1, tiltDeg: 6 },
+  3: { rx: 420, ry: 196, speed: 0.05, direction: 1, tiltDeg: -4 },
 } as const;
 
 export function SkillsSection() {
@@ -33,13 +33,19 @@ export function SkillsSection() {
   pausedRef.current = paused;
   hoveredRef.current = Boolean(hoveredSkill);
 
-  // Scale orbital radii smoothly on narrower viewports
+  const filteredSkills = useMemo(
+    () => SKILLS.filter((s) => selected === 'All' || s.category === selected),
+    [selected],
+  );
+
+  // Scale orbital radii smoothly across desktop and mobile viewports
   useEffect(() => {
     const updateScale = () => {
       const width = stageRef.current?.clientWidth ?? window.innerWidth;
-      if (width < 420) setScaleFactor(0.46);
-      else if (width < 580) setScaleFactor(0.60);
-      else if (width < 780) setScaleFactor(0.78);
+      if (width < 420) setScaleFactor(0.39);
+      else if (width < 580) setScaleFactor(0.54);
+      else if (width < 780) setScaleFactor(0.72);
+      else if (width < 940) setScaleFactor(0.86);
       else setScaleFactor(1);
     };
     updateScale();
@@ -92,7 +98,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative z-10 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32"
+      className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:scroll-mt-28 sm:px-8 sm:py-28"
     >
       {/* Subtle planetary radial glow */}
       <div
@@ -156,11 +162,11 @@ export function SkillsSection() {
           <button
             type="button"
             onClick={() => setPaused((prev) => !prev)}
-            aria-label={paused ? 'Resume orbit animation' : 'Pause orbit animation'}
+            aria-label={paused ? 'Play orbit animation' : 'Pause orbit animation'}
             className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-cherry)]/45 hover:text-[var(--text-primary)]"
           >
             {paused ? <Play className="h-3.5 w-3.5 text-[var(--accent-cherry)]" /> : <Pause className="h-3.5 w-3.5 text-[var(--accent-cherry)]" />}
-            <span>{paused ? 'Resume' : 'Pause'}</span>
+            <span>{paused ? 'Play Orbit' : 'Pause Orbit'}</span>
           </button>
         </div>
       </div>
@@ -174,7 +180,7 @@ export function SkillsSection() {
           setHoveredSkill(null);
         }}
         data-cursor="Orbit"
-        className="relative mx-auto mt-10 flex h-[360px] w-full max-w-[900px] items-center justify-center overflow-visible sm:h-[460px] md:h-[510px]"
+        className="relative mx-auto mt-8 flex h-[340px] w-full max-w-[980px] items-center justify-center overflow-visible sm:mt-10 sm:h-[460px] md:h-[520px] lg:h-[560px]"
         style={{ perspective: '1100px' }}
       >
         <div
@@ -211,18 +217,20 @@ export function SkillsSection() {
 
           {/* Central Liquid Glass Solar Core */}
           <div
-            className="liquid-glass-strong relative z-30 flex h-24 w-24 flex-col items-center justify-center rounded-full text-center shadow-2xl sm:h-28 sm:w-28"
+            className="liquid-glass-strong relative z-30 flex h-20 w-20 flex-col items-center justify-center rounded-full px-2 text-center shadow-2xl sm:h-28 sm:w-28"
             style={{
               boxShadow:
                 '0 0 60px var(--accent-cherry-glow), inset 0 1px 2px var(--glass-highlight)',
             }}
           >
-            <Orbit className="h-5 w-5 text-[var(--accent-cherry)] sm:h-6 sm:w-6" />
-            <span className="mt-1 font-serif-editorial text-lg italic leading-none text-[var(--text-primary)] sm:text-xl">
-              {hoveredSkill ? hoveredSkill.name : 'Skills'}
+            <Orbit className="h-4 w-4 text-[var(--accent-cherry)] sm:h-5 sm:w-5" />
+            <span className="mt-1 line-clamp-1 font-serif-editorial text-base italic leading-none text-[var(--text-primary)] sm:text-lg">
+              {hoveredSkill ? hoveredSkill.name : selected === 'All' ? 'Skills' : selected}
             </span>
-            <span className="mt-1 font-mono-tech text-[9px] uppercase tracking-widest text-[var(--text-muted)]">
-              {hoveredSkill ? hoveredSkill.category : `${SKILLS.length} Tools`}
+            <span className="mt-1 font-mono-tech text-[8px] uppercase tracking-widest text-[var(--text-muted)] sm:text-[9px]">
+              {hoveredSkill
+                ? hoveredSkill.category
+                : `${filteredSkills.length} ${filteredSkills.length === 1 ? 'Tool' : 'Tools'}`}
             </span>
           </div>
 
@@ -294,7 +302,7 @@ export function SkillsSection() {
 
       {/* Compact Official-Logo Quick Legend Strip underneath for effortless scanning */}
       <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2">
-        {SKILLS.filter((s) => selected === 'All' || s.category === selected).map((skill) => (
+        {filteredSkills.map((skill) => (
           <button
             key={skill.name}
             type="button"

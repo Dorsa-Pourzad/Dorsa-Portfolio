@@ -192,6 +192,25 @@ export function ProjectModal({ project, theme, onClose }: ProjectModalProps) {
               )
             )}
 
+            {/* Case Study Metrics Strip */}
+            {project.metrics.length > 0 && (
+              <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
+                {project.metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] px-3.5 py-3 text-center sm:text-left"
+                  >
+                    <p className="font-serif-editorial text-xl font-normal italic leading-tight text-[var(--text-primary)] sm:text-2xl">
+                      {metric.value}
+                    </p>
+                    <p className="mt-0.5 font-mono-tech text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                      {metric.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
             {/* Case Study Summary & Highlights */}
             <div className="mt-6 grid gap-6 md:grid-cols-[1.3fr_0.7fr]">
               <div>
@@ -201,6 +220,27 @@ export function ProjectModal({ project, theme, onClose }: ProjectModalProps) {
                 <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {project.summary}
                 </p>
+
+                {/* Challenge & Solution Mini Case Study */}
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] p-3.5">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--accent-cherry)]">
+                      Challenge
+                    </span>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {project.challenge}
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] p-3.5">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--accent-cherry)]">
+                      Solution
+                    </span>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {project.solution}
+                    </p>
+                  </div>
+                </div>
+
                 <ul className="mt-4 space-y-2 text-sm text-[var(--text-secondary)]">
                   {project.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">

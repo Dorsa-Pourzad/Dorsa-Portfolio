@@ -24,13 +24,12 @@ export function CustomCursor() {
     setEnabled(true);
     document.documentElement.classList.add('custom-cursor-active');
 
-    const handleMove = (e: MouseEvent) => {
-      dotX.set(e.clientX);
-      dotY.set(e.clientY);
-      setVisible(true);
-
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
+    const updateCursorFromTarget = (target: HTMLElement | null) => {
+      if (!target) {
+        setVariant('default');
+        setLabel('');
+        return;
+      }
 
       const cursorEl = target.closest<HTMLElement>('[data-cursor]');
       if (cursorEl?.dataset.cursor) {
@@ -49,12 +48,28 @@ export function CustomCursor() {
       }
     };
 
+    const handleMove = (e: MouseEvent) => {
+      dotX.set(e.clientX);
+      dotY.set(e.clientY);
+      setVisible(true);
+      updateCursorFromTarget(e.target as HTMLElement | null);
+    };
+
+    const handleScroll = () => {
+      const x = dotX.get();
+      const y = dotY.get();
+      if (x < 0 || y < 0) return;
+      const el = document.elementFromPoint(x, y) as HTMLElement | null;
+      updateCursorFromTarget(el);
+    };
+
     const handleLeave = () => setVisible(false);
     const handleEnter = () => setVisible(true);
     const handleDown = () => setPressed(true);
     const handleUp = () => setPressed(false);
 
     window.addEventListener('mousemove', handleMove, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('mouseleave', handleLeave);
     document.addEventListener('mouseenter', handleEnter);
     window.addEventListener('mousedown', handleDown);
@@ -63,6 +78,7 @@ export function CustomCursor() {
     return () => {
       document.documentElement.classList.remove('custom-cursor-active');
       window.removeEventListener('mousemove', handleMove);
+      window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('mouseleave', handleLeave);
       document.removeEventListener('mouseenter', handleEnter);
       window.removeEventListener('mousedown', handleDown);

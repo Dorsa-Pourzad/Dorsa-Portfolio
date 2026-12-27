@@ -6,7 +6,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative z-10 mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32"
+      className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:scroll-mt-28 sm:px-8 sm:py-24"
     >
       {/* Section Header */}
       <div className="mb-16 max-w-2xl">
@@ -106,9 +106,10 @@ export function ExperienceSection() {
                           target="_blank"
                           rel="noreferrer"
                           aria-label={`Visit ${exp.company}`}
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] text-[var(--text-secondary)] transition-all hover:border-[var(--accent-cherry)]/50 hover:text-[var(--accent-cherry)]"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition-all hover:border-[var(--accent-cherry)]/50 hover:text-[var(--accent-cherry)]"
                         >
-                          <ArrowUpRight className="h-4 w-4" />
+                          <span>Live Site</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       )}
                     </div>

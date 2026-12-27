@@ -29,7 +29,7 @@ export function ContactFooter() {
   return (
     <footer
       id="contact"
-      className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28"
+      className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-5 pb-16 pt-20 sm:scroll-mt-28 sm:px-8 sm:pb-24 sm:pt-28"
     >
       {/* iOS Dynamic Island Toast on Copy */}
       <AnimatePresence>
@@ -204,11 +204,10 @@ export function ContactFooter() {
       {/* Minimal Hairline Bottom Bar */}
       <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[var(--glass-border)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row">
         <p>
-          © {new Date().getFullYear()} {PROFILE.name}. Crafted with React, TypeScript &amp; Liquid
-          Glass.
+          © {new Date().getFullYear()} {PROFILE.name}. Built with React &amp; TypeScript.
         </p>
         <p className="font-mono-tech text-[11px]">
-          {PROFILE.location} · Handcrafted with Liquid Glass
+          {PROFILE.location} · Open to Frontend Roles
         </p>
       </div>
     </footer>

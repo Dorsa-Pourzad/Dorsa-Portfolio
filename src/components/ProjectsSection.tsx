@@ -49,7 +49,7 @@ function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-70px' }}
       transition={{ duration: 0.6, delay: (index % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className={isOffset ? 'md:mt-16' : ''}
+      className={isOffset ? 'md:mt-8' : ''}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -192,25 +192,27 @@ function ProjectCard({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Open ${project.title}`}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] text-[var(--text-secondary)] transition-all hover:border-[var(--accent-cherry)]/50 hover:text-[var(--accent-cherry)]"
+                aria-label={`Open live site for ${project.title}`}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--glass-border)] bg-[var(--glass-bg-subtle)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition-all hover:border-[var(--accent-cherry)]/50 hover:text-[var(--accent-cherry)]"
               >
-                <ArrowUpRight className="h-4 w-4" />
+                <span>Live Site</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             ) : (
               <button
                 type="button"
                 onClick={() => onSelect(project)}
                 aria-label={`Launch ${project.title}`}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--accent-cherry)]/40 bg-[var(--accent-cherry-soft)] text-[var(--accent-cherry)] transition-transform hover:scale-105"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--accent-cherry)]/40 bg-[var(--accent-cherry-soft)] px-3 py-1.5 text-[11px] font-semibold text-[var(--accent-cherry)] transition-transform hover:scale-105"
               >
-                <Box className="h-4 w-4" />
+                <Box className="h-3.5 w-3.5" />
+                <span>Launch 3D</span>
               </button>
             )}
           </div>
 
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            {project.summary}
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+            {project.cardSummary}
           </p>
 
           {/* Crisp 1px Outlined Pill Tags */}
@@ -234,18 +236,18 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   return (
     <section
       id="work"
-      className="relative z-10 mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
+      className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:scroll-mt-28 sm:px-8 sm:py-24"
     >
-      {/* Huge Low-Opacity Sticky Editorial Watermark */}
+      {/* Subtle Editorial Watermark anchored behind the section header */}
       <div
         aria-hidden="true"
-        className="pointer-events-none sticky top-24 -z-10 -mb-16 select-none overflow-hidden text-center sm:-mb-24"
+        className="pointer-events-none absolute inset-x-0 top-6 -z-10 select-none overflow-hidden text-center sm:top-10"
       >
         <span
-          className="font-serif-editorial block whitespace-nowrap text-[18vw] leading-none italic sm:text-[135px] lg:text-[168px]"
+          className="font-serif-editorial block whitespace-nowrap text-[14vw] leading-none italic sm:text-[118px] lg:text-[148px]"
           style={{ color: 'var(--watermark-color)' }}
         >
-          Selected Work
+          Selected Projects
         </span>
       </div>
 
